@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <title>About Us - The Cozy Corner</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Georgia&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Georgia', serif; /* Elegant serif font */
+      background-color: #f8f1e9; /* Off-white background */
+      color: #4a4a4a; /* Soft dark gray for text */
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #fffaf0; /* Cream background for navbar */
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif; /* Elegant font for brand */
+      font-size: 1.8rem;
+      color: #3c2f2f !important; /* Rich brown for brand */
+      padding-left: 15px;
+    }
+
+    .nav-item {
+      border: 1px solid #d4c2a7; /* Soft beige border */
+      border-radius: 8px;
+      margin: 10px;
+      padding: 5px 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease; /* Smooth transition */
+    }
+
+    .nav-item:hover {
+      background-color: #e6d5b8; /* Warm beige on hover */
+      border-color: #a68a64; /* Muted gold border */
+      color: #3c2f2f; /* Rich brown text */
+    }
+
+    .nav-link {
+      color: inherit !important;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      color: #3c2f2f !important; /* Match hover text color */
+    }
+
+    /* Carousel Hero */
+    .carousel-item img {
+      height: 70vh;
+      object-fit: cover;
+      filter: brightness(70%);
+    }
+
+    .carousel-caption {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: #3c2f2f; /* Rich brown text */
+      text-align: center;
+      max-width: 700px;
+      left: 50%;
+    }
+
+    .carousel-caption h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .carousel-caption p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 40px 0; /* Reduced padding for smaller section */
+      display: flex;
+      align-items: center;
+      gap: 30px; /* Reduced gap */
+      flex-wrap: wrap;
+      background-color: #fffaf0; /* Cream background */
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Soft shadow */
+    }
+
+    .about-text {
+      max-width: 500px; /* Slightly reduced max-width */
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; /* Reduced font size */
+      color: #3c2f2f; /* Rich brown */
+      margin-bottom: 15px; /* Reduced margin */
+    }
+
+    .about-text p {
+      font-size: 0.95rem; /* Reduced font size */
+      line-height: 1.5; /* Tighter line height */
+      margin-bottom: 10px; /* Reduced margin */
+      color: #4a4a4a; /* Soft dark gray */
+    }
+
+    .about-image {
+      max-width: 400px; /* Reduced image size */
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Soft shadow */
+      flex-shrink: 0;
+    }
+
+    /* Values / Cards Section */
+    .values-section {
+      background-color: #f8f1e9; /* Off-white background */
+      padding: 80px 0;
+    }
+
+    .values-section h2 {
+      text-align: center;
+      margin-bottom: 60px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: #3c2f2f; /* Rich brown */
+    }
+
+    .value-card {
+      background: #ffffff; /* White card background */
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Soft shadow */
+    }
+
+    .value-card:hover {
+      transform: translateY(-5px); /* Lift effect on hover */
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .value-card i {
+      font-size: 3rem;
+      color: #a68a64; /* Muted gold */
+      margin-bottom: 15px;
+    }
+
+    .value-card h5 {
+      font-family: 'Playfair Display', serif;
+      color: #3c2f2f; /* Rich brown */
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .value-card p {
+      color: #4a4a4a; /* Soft dark gray */
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #fffaf0; /* Cream footer */
+      color: #4a4a4a;
+      padding: 40px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid #d4c2a7; /* Beige border */
+    }
+
+    @media(max-width:768px) {
+      .carousel-caption h2 {
+        font-size: 2rem;
+      }
+
+      .carousel-caption p {
+        font-size: 1rem;
+      }
+
+      .about-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0; /* Further reduced padding for mobile */
+      }
+
+      .about-image {
+        max-width: 100%;
+      }
+
+      .about-text {
+        max-width: 100%;
+      }
+
+      .about-text h2 {
+        font-size: 1.8rem; /* Smaller heading for mobile */
+      }
+
+      .about-text p {
+        font-size: 0.9rem; /* Smaller text for mobile */
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">The Cozy Corner</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="signup.html">Sign Up</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Carousel -->
+  <div id="aboutCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="/five.jpg" class="d-block w-100" alt="Cozy Living Room">
+        <div class="carousel-caption">
+          <h2>Our Journey</h2>
+          <p>Creating stylish and comfortable spaces for your home.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="/car4.jpg" class="d-block w-100" alt="Modern Dining">
+        <div class="carousel-caption">
+          <h2>Dining Spaces</h2>
+          <p>Modern dining sets perfect for family gatherings.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="/car2.jpg" class="d-block w-100" alt="Bedroom Furniture">
+        <div class="carousel-caption">
+          <h2>Elegant Bedrooms</h2>
+          <p>Peaceful bedroom designs that feel like a retreat.</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#aboutCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#aboutCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- About Us Section -->
+  <section class="about-section container">
+    <div class="about-text">
+      <h2>About Us</h2>
+      <p>Welcome to The Cozy Corner, where comfort meets style. Our mission is to provide high-quality, stylish furniture that transforms your house into a home. From cozy living rooms to elegant bedrooms, we help you create spaces that look and feel amazing.</p>
+      <p>We believe furniture should be functional yet beautiful. Each piece is carefully designed to last while adding style to your home. Our team is here to guide you from selection to delivery, ensuring a seamless experience.</p>
+    </div>
+    <img src="/image5.jpg" class="about-image" alt="Furniture">
+  </section>
+
+  <!-- Values / Features Section -->
+  <section class="values-section">
+    <div class="container">
+      <h2>Our Core Values</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="value-card">
+            <i class="bi bi-heart-fill"></i>
+            <h5>Comfort & Style</h5>
+            <p>Furniture that combines elegance with ultimate comfort.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="value-card">
+            <i class="bi bi-shield-check"></i>
+            <h5>Quality & Durability</h5>
+            <p>High-quality materials designed to last for years.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="value-card">
+            <i class="bi bi-people-fill"></i>
+            <h5>Customer Focused</h5>
+            <p>We guide you from selection to delivery with care.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 The Cozy Corner. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</body>
+
+</html>
